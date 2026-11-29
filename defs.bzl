@@ -1,6 +1,6 @@
 load("//build/kernel/kleaf:kernel.bzl", "kernel_module")
 
-def media_modules_module(name, kernel_build, deps = None):
+def media_modules_module(name, kernel_build, deps = None, extra_outs = []):
     kernel_module(
         name = name,
         srcs = ["//vendor/amlogic/media-modules:media_modules_srcs"],
@@ -59,6 +59,6 @@ def media_modules_module(name, kernel_build, deps = None):
             "media_sync/pts_server/pts_server.ko",
             "stream_input/parser/hw_demux/aml_hardware_dmx.ko",
             "stream_input/stream_input.ko",
-        ],
+        ] + extra_outs,
         kernel_build = kernel_build,
     )
