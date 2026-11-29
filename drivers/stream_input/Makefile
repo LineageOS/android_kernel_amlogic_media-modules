@@ -28,3 +28,5 @@ ccflags-y += -I$(srctree)/include/media
 # obj-y	+=	box-frontend/avl6211/
 # obj-y	+=	box-frontend/atbm8881/
 # obj-y	+=	box-frontend/avl68xx/
+obj-$(CONFIG_AMLOGIC_FE_AVL6762) += box-frontend/availink/avl6762a/
+obj-$(CONFIG_AMLOGIC_FE_CXD2856) += box-frontend/sony/cxd2856fra/
