@@ -106,6 +106,16 @@ config AMLOGIC_MEDIA_VENC_COMMON
 	tristate
 	default m
 
+config AMLOGIC_FE_AVL6762
+	tristate "Availink AVL6762 DVB-T/T2 Frontend"
+	depends on AMLOGIC_HW_DEMUX
+	default n
+
+config AMLOGIC_FE_CXD2856
+	tristate "Sony CXD2856 DVB-T/T2 Frontend"
+	depends on AMLOGIC_HW_DEMUX
+	default n
+
 config AMLOGIC_HW_DEMUX
 	tristate "Hardware Demuxer"
 	default n
