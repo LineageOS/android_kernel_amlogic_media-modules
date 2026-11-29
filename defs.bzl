@@ -57,6 +57,8 @@ def media_modules_module(name, kernel_build, deps = None):
             "frame_sink/encoder/vcenc/vc8000.ko",
             "media_sync/av_sync/media_sync.ko",
             "media_sync/pts_server/pts_server.ko",
+            "stream_input/box-frontend/availink/avl6762a/aml_fe_avl6762.ko",
+            "stream_input/box-frontend/sony/cxd2856fra/aml_fe_cxd2856.ko",
             "stream_input/parser/hw_demux/aml_hardware_dmx.ko",
             "stream_input/stream_input.ko",
         ],

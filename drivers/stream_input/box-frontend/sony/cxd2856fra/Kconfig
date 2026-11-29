@@ -1,0 +1,9 @@
+#
+# CXD2856 configuration
+#
+menuconfig AMLOGIC_FE_CXD2856
+	tristate "CXD2856 demod driver"
+	default n
+	depends on AMLOGIC_HW_DEMUX
+	help
+	  Select to enable CXD2856 demod driver.

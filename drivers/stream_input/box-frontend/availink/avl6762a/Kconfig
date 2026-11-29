@@ -1,0 +1,22 @@
+#
+# Avl6762 driver configuration
+#
+
+menuconfig AMLOGIC_FE_AVL6762
+	tristate "AVL6762 demod driver"
+	default n
+	depends on AMLOGIC_HW_DEMUX
+	help
+		Select to enable AVL6762 demod driver.
+
+if AMLOGIC_FE_AVL6762
+
+config AVL6762_OUTPUT_SERIAL
+	bool "Serial Output Mode"
+	depends on AMLOGIC_FE_AVL6762
+	default n
+	help
+	 data default on DATA0
+
+endif
+
