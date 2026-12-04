@@ -164,6 +164,13 @@ static int task_buffer_submit(struct task_chain_s *task,
 	memset(task->vf_tmp, 0, sizeof(struct vframe_s));
 
 	item = task_item_get(task, type);
+	if (item && !item->ops->get_vframe) {
+		v4l_dbg(task->ctx, V4L_DEBUG_CODEC_ERROR,
+			"TSK(%px):%d item:%d has no frames to submit.\n",
+			task, task->id, type);
+		task_item_put(item);
+		return -1;
+	}
 	if (item) {
 		item->ops->get_vframe(item->caller, task->vf_tmp);
 		memcpy(&aml_buf->vframe, task->vf_tmp, sizeof(struct vframe_s));
@@ -171,6 +178,14 @@ static int task_buffer_submit(struct task_chain_s *task,
 		item->is_active = false;
 
 		item2 = task_item_get(task, task->map[0][type]);
+		if (item2 && !item2->ops->fill_buffer) {
+			/* A broken chain: don't call a missing callback. */
+			v4l_dbg(task->ctx, V4L_DEBUG_CODEC_ERROR,
+				"TSK(%px):%d item:%d can't take buffers from %d.\n",
+				task, task->id, task->map[0][type], type);
+			task_item_put(item2);
+			item2 = NULL;
+		}
 		if (item2) {
 			item2->is_active = true;
 
@@ -215,6 +230,14 @@ static void task_buffer_recycle(struct task_chain_s *task,
 		item->is_active = false;
 
 		item2 = task_item_get(task, task->map[1][type]);
+		if (item2 && !item2->ops->put_vframe) {
+			/* A broken chain: don't call a missing callback. */
+			v4l_dbg(task->ctx, V4L_DEBUG_CODEC_ERROR,
+				"TSK(%px):%d item:%d can't take frames back from %d.\n",
+				task, task->id, task->map[1][type], type);
+			task_item_put(item2);
+			item2 = NULL;
+		}
 		if (item2) {
 			struct vframe_s *vf = NULL;
 
