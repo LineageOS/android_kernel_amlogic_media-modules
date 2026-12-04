@@ -13005,6 +13005,14 @@ static void reset(struct vdec_s *vdec)
 			amhevc_stop();
 		hw->stat &= ~STAT_VDEC_RUN;
 	}
+	/*
+	 * The threaded handler of an interrupt that came before the stop may
+	 * still be outputting a picture into the buffers freed below. Without
+	 * waiting for it, a flush while frames are output (e.g. on decoding
+	 * errors) ended in a kernel panic, with the output path calling into a
+	 * task chain the reset had torn down.
+	 */
+	vdec_sync_irq(VDEC_IRQ_1);
 
 	if (hw->stat & STAT_TIMER_ARM) {
 		del_timer_sync(&hw->check_timer);
